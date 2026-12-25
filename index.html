@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101715" />
+    <title>Hangul Ink Lab · Listening test</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="bank.js"></script>
+    <script defer src="listen.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <circle cx="17" cy="17" r="17" fill="#a2e4c7" />
+            <path
+              d="M8 15v4m4.5-9v14M17 6v22m4.5-16v10M26 14v6"
+              stroke="#12291f"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            /></svg
+          >Hangul Ink Lab
+        </div>
+        <a href="https://giantsoup.github.io/hangul-ink-lab-demo/"
+          >Back to course ↗</a
+        >
+      </header>
+      <div id="trial">
+        <div class="eyebrow">
+          <span>Blind listening test</span><span id="step"></span>
+        </div>
+        <div id="track"></div>
+        <div class="prompt">
+          <h1 id="word" lang="ko"></h1>
+          <p id="meaning"></p>
+          <p id="hint"></p>
+        </div>
+        <div id="samples"></div>
+        <p class="notice" id="help" role="status"></p>
+        <div id="questions"></div>
+        <details id="memo">
+          <summary>Add a note <span>· optional</span></summary>
+          <textarea
+            id="note"
+            maxlength="500"
+            placeholder="Anything you noticed about the sound or pronunciation?"
+            aria-label="Listening notes"
+          ></textarea>
+        </details>
+        <div class="nav">
+          <button id="back">← Back</button
+          ><button class="primary" id="next">Next word →</button>
+        </div>
+      </div>
+      <div id="results" hidden>
+        <div class="eyebrow">Your results</div>
+        <h1>Which voices worked best?</h1>
+        <p>
+          The letters changed each round. These are your preferences for these
+          recordings, not a test of your Korean.
+        </p>
+        <div id="totals"></div>
+        <div class="nav">
+          <button class="primary export">Export JSON</button
+          ><button class="share" hidden>Share file</button>
+        </div>
+        <p>
+          Save the JSON to Files and attach it privately in our chat. It
+          includes your ratings, notes, replay counts and the voice behind each
+          letter.
+        </p>
+        <h2>Listen again</h2>
+        <p id="deviceinfo"></p>
+        <div id="reveal"></div>
+        <p id="playerror" class="notice" role="status"></p>
+        <button id="reset">Start a new test</button>
+      </div>
+      <footer>
+        <div class="nav" id="partial">
+          <button class="export">Export so far</button><span id="saved"></span>
+        </div>
+        <div role="status" id="filemsg"></div>
+        <p>
+          Listen at a comfortable volume. The two recordings in each round are
+          shuffled. Ratings stay in this browser until you reset or clear site
+          data. No account or automatic submission.
+        </p>
+        <details>
+          <summary>Audio credits &amp; licenses</summary>
+          <p>
+            Human recordings by Amanda1970 and HappyMidnight, from Wikimedia
+            Commons. Licensed under
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+              >CC BY-SA 4.0</a
+            >. We adjusted silence and loudness, converted to MP3 and combined
+            some recordings. The adapted human clips retain the same license.
+          </p>
+          <div id="credits"></div>
+          <p>
+            Course voices F1 and M1 were generated with
+            <a href="https://huggingface.co/Supertone/supertonic-3"
+              >Supertonic 3</a
+            >
+            and similarly processed. No speech recognition or microphone access
+            is used during this test.
+          </p>
+        </details>
+      </footer>
+    </main>
+  </body>
+</html>
